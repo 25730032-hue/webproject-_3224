@@ -3433,6 +3433,12 @@ root.querySelector('#detailWriteReview').addEventListener('click',()=>openReview
 
 }
 function openReviewEditor(movieId, after){
+ if(!cineAuthSession()){
+   const mr=document.getElementById('modalRoot'); if(mr) mr.innerHTML='';
+   showToast('리뷰를 작성하려면 로그인이 필요해요.');
+   state.activeTab='mypage'; state.q=''; render(); window.scrollTo(0,0);
+   return;
+ }
  const m = byId(movieId); if(!m) return;
  const old = myReviews().find(r => r.movieId === movieId);
  let rating = old ? clampRating(old.rating) : 0;
