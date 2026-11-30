@@ -2250,6 +2250,7 @@ body{background:linear-gradient(135deg,#1C1628 0%,#1C1628 48%,#1C1628 100%)!impo
  function wr(key, fb, val){ mem[fb]=val; return cineWrite(key,val); }
  const tickets = () => rd('savedTickets', 'tickets');
  const bookmarks = () => rd('bookmarkedIds', 'bm');
+ const viewBookmarks = () => { let u=null; try{u=cineAuthSession();}catch(e){} return u ? bookmarks() : []; };
  const saveTickets = v => wr('savedTickets', 'tickets', v);
  const saveBm = v => wr('bookmarkedIds', 'bm', v);
  const recentMovies=()=>{const v=cineRead('recentMovieIds',[]);return Array.isArray(v)?v:[];};
@@ -2344,8 +2345,14 @@ body{background:linear-gradient(135deg,#1C1628 0%,#1C1628 48%,#1C1628 100%)!impo
  spinTimeout = setTimeout(() => { state.spinning = false; state.movie = pick; state.lastMovieId = pick.id; state.fromRoulette = true; note.textContent = `${pick.title}!`; spinTimeout = setTimeout(() => setStep(4), 500); }, reduce ? 300 : 3200);
  }
  function posterMarkup(movie){ return `<div class="poster">${posterHTML(movie)}</div>`; }
- const bmLabel = m => bookmarks().includes(m.id) ? ICON.bookmarkOn + '찜 중' : ICON.bookmark + '찜';
+ const bmLabel = m => viewBookmarks().includes(m.id) ? ICON.bookmarkOn + '찜 중' : ICON.bookmark + '찜';
  function toggleBm(m, btn){
+ if(!cineAuthSession()){
+   const mr=document.getElementById('modalRoot'); if(mr) mr.innerHTML='';
+   showToast('찜하려면 로그인이 필요해요.');
+   state.activeTab='mypage'; state.q=''; render(); window.scrollTo(0,0);
+   return;
+ }
  const cur = bookmarks(), has = cur.includes(m.id);
  const ok = saveBm(has ? cur.filter(x => x !== m.id) : [...cur, m.id]);
  if(btn && btn.hasAttribute('data-bm-search')){
@@ -3263,7 +3270,7 @@ function openMovieDetail(movieId){
  <div class="upcoming-detail-poster-wrap"><div class="upcoming-detail-poster-bg" aria-hidden="true">${posterHTML(m)}</div><div class="upcoming-detail-poster">${posterHTML(m)}</div><button class="detail-x upcoming-detail-close" id="detailClose" aria-label="닫기">${ICON.close}</button><span class="upcoming-detail-label">CINEPICK FILM</span></div>
  <div class="upcoming-detail-body"><div class="upcoming-detail-heading"><div><h2 class="movie-detail-title">${title}</h2><div class="upcoming-detail-meta">${year} <span>·</span> ${runtime} <span>·</span> ${genre}</div></div><span class="upcoming-detail-rating">★ ${clampRating(m.rating||4.5).toFixed(1)}</span></div>
  <div class="upcoming-detail-tags"><span>Movie</span><span>${runtime}</span><span>${year}</span></div>
- <div class="upcoming-detail-actions"><button class="upcoming-watch-btn" id="detailConfirm">이 영화로 선택 <span>${ICON.arrowR}</span></button><button class="upcoming-round-btn${bookmarks().includes(m.id) ? ' is-saved' : ''}" id="detailBm" type="button" aria-label="${bookmarks().includes(m.id) ? '찜 해제' : '찜하기'}">${bookmarks().includes(m.id) ? ICON.bookmarkOn : ICON.bookmark}</button><button class="upcoming-round-btn${hasMyReview ? ' is-edit' : ''}" id="detailWriteReview" type="button" aria-label="${hasMyReview ? '내 리뷰 수정' : '리뷰 쓰기'}" title="${hasMyReview ? '내 리뷰 수정' : '리뷰 쓰기'}">${hasMyReview ? ICON.eraser : ICON.pencil}</button><button class="upcoming-text-btn" id="detailOTT">감상 서비스</button></div>
+ <div class="upcoming-detail-actions"><button class="upcoming-watch-btn" id="detailConfirm">이 영화로 선택 <span>${ICON.arrowR}</span></button><button class="upcoming-round-btn${viewBookmarks().includes(m.id) ? ' is-saved' : ''}" id="detailBm" type="button" aria-label="${viewBookmarks().includes(m.id) ? '찜 해제' : '찜하기'}">${viewBookmarks().includes(m.id) ? ICON.bookmarkOn : ICON.bookmark}</button><button class="upcoming-round-btn${hasMyReview ? ' is-edit' : ''}" id="detailWriteReview" type="button" aria-label="${hasMyReview ? '내 리뷰 수정' : '리뷰 쓰기'}" title="${hasMyReview ? '내 리뷰 수정' : '리뷰 쓰기'}">${hasMyReview ? ICON.eraser : ICON.pencil}</button><button class="upcoming-text-btn" id="detailOTT">감상 서비스</button></div>
  <section class="rv-food" aria-label="추천 음식"><span class="rv-food-ic">${ICON.utensils}</span><div><small>이 영화와 어울리는 추천 음식</small><b>${food}</b></div></section>
 <section class="upcoming-synopsis"><h3>Synopsis</h3><p id="movieSynopsisText">${overview}</p></section>
  <section class="upcoming-cast-section"><div class="upcoming-cast-heading"><h3>Cast</h3><span id="upcomingCastNote">출연진</span></div><div class="upcoming-cast-list" id="upcomingCastList"><span class="cast-loading">출연진 정보를 불러오는 중...</span></div></section>
@@ -3274,7 +3281,7 @@ function openMovieDetail(movieId){
  root.querySelector('[data-detail-close]').addEventListener('click',e=>{if(e.target===e.currentTarget)root.innerHTML='';});
  root.querySelector('#detailClose').addEventListener('click',()=>root.innerHTML='');
  root.querySelector('#detailOTT').addEventListener('click',()=>openWatchModal(m));
- root.querySelector('#detailBm').addEventListener('click',e=>{const btn=e.currentTarget;toggleBm(m,null);const saved=bookmarks().includes(m.id);btn.innerHTML=saved?ICON.bookmarkOn:ICON.bookmark;btn.setAttribute('aria-label',saved?'찜 해제':'찜하기');btn.classList.toggle('is-saved',saved);});
+ root.querySelector('#detailBm').addEventListener('click',e=>{const btn=e.currentTarget;toggleBm(m,null);const saved=viewBookmarks().includes(m.id);btn.innerHTML=saved?ICON.bookmarkOn:ICON.bookmark;btn.setAttribute('aria-label',saved?'찜 해제':'찜하기');btn.classList.toggle('is-saved',saved);});
 root.querySelector('#detailWriteReview').addEventListener('click',()=>openReviewEditor(m.id,()=>openMovieDetail(m.id)));
  root.querySelector('#detailWriteReviewText').addEventListener('click',()=>openReviewEditor(m.id,()=>openMovieDetail(m.id)));
  root.querySelector('#detailMoreReviews').addEventListener('click',()=>{root.innerHTML='';goReviewTab({mode:'movie',movie:m.id});});
@@ -3365,7 +3372,7 @@ root.querySelector('#detailWriteReview').addEventListener('click',()=>openReview
    const title=esc(m.title||'제목 정보 없음'), year=m.year!=null&&m.year!==''?esc(m.year):'연도 정보 없음', genre=esc(m.genre||'장르 정보 없음');
    const runtime=m.runtime!=null && m.runtime!=='' ? `${esc(m.runtime)}분` : '상영시간 정보 없음';
    const overview=esc(m.overview||m.description||'줄거리 정보가 없습니다.');
-   const saved=bookmarks().includes(m.id);
+   const saved=viewBookmarks().includes(m.id);
    return `<article class="browse-movie-card" aria-label="${title} 상세 정보 보기"><button class="browse-bookmark ${saved?'is-saved':''}" type="button" data-bm-search="${esc(m.id)}" aria-label="${saved?'찜 해제':'찜하기'}" aria-pressed="${saved}">${ICON.heart}</button><div class="browse-movie-poster">${posterHTML(m)}</div><div class="browse-movie-content"><h3>${title} ${sourceBadge(m)}</h3><div class="browse-movie-meta">${year} · ${genre} · ${runtime}</div><p class="browse-movie-overview">${overview}</p><div class="browse-movie-actions">${reviewIconBtn(m)}</div></div></article>`;
  }).join('')}</div>`;
  box.querySelectorAll('.browse-movie-card').forEach(card=>{
