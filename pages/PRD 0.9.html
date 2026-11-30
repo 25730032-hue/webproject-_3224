@@ -1940,6 +1940,9 @@ body{background:linear-gradient(135deg,#1C1628 0%,#1C1628 48%,#1C1628 100%)!impo
 .api-zone-small{display:inline-block;margin-top:5px;font-size:10px;opacity:.5}
 </style>
 <style id="cinepick-fixed-402-frame">
+/* 팝업 스크롤바 숨김 (스크롤은 그대로 동작) */
+.movie-detail-modal,.related-movies-modal,.cine-detail-modal,.cine-detail-backdrop,.modal-backdrop,.recent-movies-modal,.recent-movies-modal-backdrop{scrollbar-width:none!important;-ms-overflow-style:none!important}
+.movie-detail-modal::-webkit-scrollbar,.related-movies-modal::-webkit-scrollbar,.cine-detail-modal::-webkit-scrollbar,.cine-detail-backdrop::-webkit-scrollbar,.modal-backdrop::-webkit-scrollbar,.recent-movies-modal::-webkit-scrollbar,.recent-movies-modal-backdrop::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 /* 화면 크기 통일: 아이폰 16 프로(402×874)를 기준 프레임으로 고정. 어떤 화면 너비에서도 같은 크기로 보이게 함 */
 .modal-backdrop,.cine-detail-backdrop,.recent-movies-modal-backdrop,.ticket-tear-overlay{
   top:0!important;bottom:0!important;right:auto!important;
