@@ -1939,6 +1939,25 @@ body{background:linear-gradient(135deg,#1C1628 0%,#1C1628 48%,#1C1628 100%)!impo
 .api-zone-mark{display:grid;place-items:center;min-height:96px;margin:12px 0 0;padding:16px;border:1.5px dashed currentColor;border-radius:14px;text-align:center;font-size:20px;font-weight:800;letter-spacing:-.04em;opacity:.28;pointer-events:none;user-select:none}
 .api-zone-small{display:inline-block;margin-top:5px;font-size:10px;opacity:.5}
 </style>
+<style id="cinepick-fixed-402-frame">
+/* 화면 크기 통일: 아이폰 16 프로(402×874)를 기준 프레임으로 고정. 어떤 화면 너비에서도 같은 크기로 보이게 함 */
+.modal-backdrop,.cine-detail-backdrop,.recent-movies-modal-backdrop,.ticket-tear-overlay{
+  top:0!important;bottom:0!important;right:auto!important;
+  left:max(0px,calc(50% - 201px))!important;
+  width:min(100%,402px)!important;max-width:402px!important;box-sizing:border-box!important;
+}
+.toast{max-width:calc(min(100vw,402px) - 32px)}
+@media(min-width:403px){
+  .home-screen.upcoming-screen{max-width:none!important;margin:0!important}
+  .upcoming-deck{height:276px!important}
+  .upcoming-poster-card{width:150px!important;height:225px!important}
+  .upcoming-poster-card.is-current{width:160px!important;height:240px!important}
+  .cine-detail-modal{width:min(390px,calc(100% - 28px))!important}
+  .cine-detail-backdrop{align-items:flex-start!important;padding:12px 0!important}
+  .cine-detail-modal{border-radius:20px!important}
+  .recent-poster-item{flex-basis:82px!important;width:82px!important}
+}
+</style>
 </head>
 <body>
 <noscript><p style="padding:16px">시네픽을 이용하려면 브라우저에서 JavaScript를 활성화해 주세요.</p></noscript>
