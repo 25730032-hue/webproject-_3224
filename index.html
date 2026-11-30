@@ -2744,6 +2744,8 @@ body{background:linear-gradient(135deg,#1C1628 0%,#1C1628 48%,#1C1628 100%)!impo
  /* 내 리뷰: myReviews에 저장. 영화당 리뷰 1개(다시 쓰면 수정) */
  mem.reviews = [];
  const myReviews = () => rd('myReviews', 'reviews');
+ /* 로그아웃 상태에서는 화면에 내 리뷰(수정 표시 등)를 보여주지 않음. 저장 데이터는 그대로 유지 */
+ const viewReviews = () => { let u=null; try{u=cineAuthSession();}catch(e){} return u ? myReviews() : []; };
  const saveMyReviews = v => { const prev = myReviews(); const ok = wr('myReviews', 'reviews', v); cineSheetSyncDiff(prev, v); return ok; };
  /* ===== Google Sheets 리뷰 연동 (리뷰 저장·불러오기만 추가, 기존 localStorage 저장은 그대로 유지) ===== */
  const CINE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxn0a9G_RcgLB671ORhk2l_lAPElg-JOi8fcInOJDq0uNNOlQ4gWpnqNA5B5JKUNGkl/exec';
@@ -2877,7 +2879,7 @@ body{background:linear-gradient(135deg,#1C1628 0%,#1C1628 48%,#1C1628 100%)!impo
  setTimeout(() => { cineSheetFlush(); cineSheetLoad(); }, 0);
  /* ===== Google Sheets 리뷰 연동 끝 ===== */
  const allReviews = () => { prepareReviews(); return [
- ...myReviews().map(r => ({...r, user:'나', mine:true})),
+ ...viewReviews().map(r => ({...r, user:'나', mine:true})),
  ...communityReviews
 ]; };
  const norm = s => String(s).toLowerCase().replace(/\s+/g, '');
@@ -2962,7 +2964,7 @@ const stars = n => { const rating = clampRating(n); return Array.from({length:5}
    const mKey=m=>norm(m.title||'')+'|'+(parseInt(m.year,10)||'');
    const lk=new Set(localHit.map(mKey)),found=localHit.slice(0,20);
    [...results.slice(0,12),...actorCards.slice(0,30)].forEach(m=>{const k=mKey(m);if(lk.has(k))return;lk.add(k);found.push(m);});
-   const mineNow=myReviews();
+   const mineNow=viewReviews();
    box.innerHTML=found.length?`<div class="home-section-title">검색 결과 ${found.length}편</div>${failed?'<div class="search-hint">TMDB 연결에 실패해 내장 영화만 보여드려요.</div>':''}<div class="tlist" style="margin-top:0">${found.map(m=>{const has=mineNow.some(r=>r.movieId===m.id);return `<div class="tcard"><div class="h"><div class="g">${posterHTML(m)}</div><div style="min-width:0"><div class="n">${esc(m.title)}${sourceBadge(m)}</div><div class="s">${m.year||'연도 정보 없음'} · ${esc(m.genre||'영화')} · ${m.runtime?m.runtime+'분':'상영시간 정보 없음'}</div></div></div><div class="memo">${reviewIconBtn(m,'style="flex:1;width:auto"')}<button class="btn" data-bm-search="${esc(m.id)}">${bmLabel(m)}</button></div></div>`;}).join('')}</div>`:`<div class="empty-box"><strong>검색 결과가 없어요</strong>${failed?'TMDB 연결도 실패했어요.':''}</div>`;
    box.querySelectorAll('[data-write]').forEach(b=>b.addEventListener('click',()=>openReviewEditor(b.dataset.write)));
    box.querySelectorAll('[data-bm-search]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleBm(byId(b.dataset.bmSearch),e.currentTarget);}));
@@ -2988,7 +2990,7 @@ let rvNav=null;
 function goReviewTab(nav){rvNav=nav;state.activeTab='review';render();}
 
 function reviewIconBtn(m,extra,attr){
-  const has=myReviews().some(r=>r.movieId===m.id);
+  const has=viewReviews().some(r=>r.movieId===m.id);
   const label=has?'내 리뷰 수정':'리뷰 쓰기';
   return `<button type="button" class="btn rv-icon-btn${has?' is-edit':' primary'}" ${attr||'data-write'}="${esc(m.id)}" aria-label="${label}" title="${label}" ${extra||''}>${has?ICON.eraser:ICON.pencil}</button>`;
 }
@@ -3023,7 +3025,7 @@ function prepareReviews(){
     r.user=REVIEW_NICKS[n];r._nick=true;set.add(r.user);
   });
 }
-const rvAllReviews=()=>{prepareReviews();return [...myReviews().map(r=>({...r,user:'나',mine:true,movieTitle:(byId(r.movieId)||{}).title})),...communityReviews];};
+const rvAllReviews=()=>{prepareReviews();return [...viewReviews().map(r=>({...r,user:'나',mine:true,movieTitle:(byId(r.movieId)||{}).title})),...communityReviews];};
 function rvBuildCtx(rows){
   const cnt=new Map(),sum=new Map();
   rows.forEach(r=>{cnt.set(r.movieId,(cnt.get(r.movieId)||0)+1);sum.set(r.movieId,(sum.get(r.movieId)||0)+clampRating(r.rating));});
@@ -3255,7 +3257,7 @@ function openMovieDetail(movieId){
  const year=m.year!=null&&m.year!==''?esc(m.year):'연도 정보 없음', genre=esc(m.genre||'장르 정보 없음');
  const runtime=m.runtime!=null&&m.runtime!==''?`${esc(m.runtime)}분`:'상영시간 정보 없음';
  const overview=esc(m.overview||m.description||'줄거리 정보가 없습니다.');
- const hasMyReview=myReviews().some(r=>r.movieId===m.id);
+ const hasMyReview=viewReviews().some(r=>r.movieId===m.id);
  const food=esc(String(m.food||'').trim()||foodSuggestion(m.title,m.genre));
  root.innerHTML=`<div class="modal-backdrop cine-detail-backdrop" data-detail-close><section class="movie-detail-modal cine-detail-modal" role="dialog" aria-modal="true" aria-label="${title} 영화 정보">
  <div class="upcoming-detail-poster-wrap"><div class="upcoming-detail-poster-bg" aria-hidden="true">${posterHTML(m)}</div><div class="upcoming-detail-poster">${posterHTML(m)}</div><button class="detail-x upcoming-detail-close" id="detailClose" aria-label="닫기">${ICON.close}</button><span class="upcoming-detail-label">CINEPICK FILM</span></div>
@@ -3357,7 +3359,7 @@ root.querySelector('#detailWriteReview').addEventListener('click',()=>openReview
  function renderBrowseMovies(items, heading){
  const box=$('#movieResults'); if(!box) return;
  if(!items.length){box.innerHTML='<div class="empty-box"><strong>검색 결과가 없습니다</strong><p>다른 제목이나 장르로 검색해 보세요.</p></div>';return;}
- const mineNow=myReviews();
+ const mineNow=viewReviews();
  box.innerHTML=`<div class="home-section-title">${esc(heading)} ${items.length}편</div><div class="browse-movie-list">${items.map(m=>{
    const has=mineNow.some(r=>r.movieId===m.id);
    const title=esc(m.title||'제목 정보 없음'), year=m.year!=null&&m.year!==''?esc(m.year):'연도 정보 없음', genre=esc(m.genre||'장르 정보 없음');
