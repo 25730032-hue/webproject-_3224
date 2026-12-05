@@ -1,4 +1,4 @@
-/* ===== <style> ===== */
+/* 시네픽 스타일 전체 (원래 index.html 안에 있던 <style> 블록들을 순서 그대로 모음) */
 :root {
  color-scheme: dark;
  --bg: #08080B;
@@ -335,21 +335,21 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .review-disclaimer { color:var(--muted);font-size:10px;margin-top:14px;line-height:1.5; }
 
 
-/* �쒕꽕�� �곗폆 李�린 �좊땲硫붿씠�� */
+/* 시네픽 티켓 찢기 애니메이션 */
 .ticket-tear-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:rgba(15, 15, 15, 0.78);backdrop-filter:blur(5px);animation:tear-fade-in .22s ease-out both;}
 .ticket-tear-stage{width:min(92vw,420px);text-align:center;color:#FFFFFF;}
 .ticket-tear-caption{font-size:11px;font-weight:900;letter-spacing:.2em;color:#E4E1EA;margin-bottom:16px;}
 .ticket-tear-title{font-size:clamp(22px,5vw,32px);font-weight:900;letter-spacing:-.06em;margin:0 0 7px;}
 .ticket-tear-subtitle{font-size:12px;color:rgba(255, 255, 255, 0.72);margin:0 0 28px;}
-.tear-ticket{position:relative;width:min(100%,340px);height:142px;margin:0 auto 24px;color:#F5F3F8;filter:drop-shadow(0 16px 24px rgba(0, 0, 0, 0.6));}
-.tear-ticket-half{position:absolute;left:0;width:100%;height:50%;display:flex;align-items:center;justify-content:center;gap:14px;background:#17171E;overflow:hidden;}
+.tear-ticket{position:relative;width:min(100%,340px);height:142px;margin:0 auto 24px;color:#2B2520;filter:drop-shadow(0 16px 24px rgba(0, 0, 0, 0.6));}
+.tear-ticket-half{position:absolute;left:0;width:100%;height:50%;display:flex;align-items:center;justify-content:center;gap:14px;background:#FFFFF0;overflow:hidden;}
 .tear-ticket-top{top:0;border-radius:12px 12px 0 0;clip-path:polygon(0 0,100% 0,100% 100%,95% 94%,90% 100%,85% 94%,80% 100%,75% 94%,70% 100%,65% 94%,60% 100%,55% 94%,50% 100%,45% 94%,40% 100%,35% 94%,30% 100%,25% 94%,20% 100%,15% 94%,10% 100%,5% 94%,0 100%);animation:ticket-top-tear .95s cubic-bezier(.2,.8,.2,1) .18s both;}
 .tear-ticket-bottom{bottom:0;border-radius:0 0 12px 12px;clip-path:polygon(0 0,5% 6%,10% 0,15% 6%,20% 0,25% 6%,30% 0,35% 6%,40% 0,45% 6%,50% 0,55% 6%,60% 0,65% 6%,70% 0,75% 6%,80% 0,85% 6%,90% 0,95% 6%,100% 0,100% 100%,0 100%);animation:ticket-bottom-tear .95s cubic-bezier(.2,.8,.2,1) .18s both;}
-.tear-ticket-top:before,.tear-ticket-bottom:before{content:"";position:absolute;left:22px;top:0;bottom:0;border-left:1px dashed #26252E;}
+.tear-ticket-top:before,.tear-ticket-bottom:before{content:"";position:absolute;left:22px;top:0;bottom:0;border-left:1px dashed #C9C0A6;}
 .tear-ticket-top .tear-mark{font-size:31px;}
 .tear-ticket-top .tear-movie{font-size:19px;font-weight:950;letter-spacing:-.05em;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.tear-ticket-bottom{font-size:10px;font-weight:900;letter-spacing:.18em;color:#F5F3F8;}
-.tear-ticket-bottom .tear-code{font-size:25px;letter-spacing:.08em;border:1px solid #26252E;padding:7px 12px;border-radius:5px;}
+.tear-ticket-bottom{font-size:10px;font-weight:900;letter-spacing:.18em;color:#2B2520;}
+.tear-ticket-bottom .tear-code{font-size:25px;letter-spacing:.08em;border:1px solid #8A8068;padding:7px 12px;border-radius:5px;}
 .ticket-tear-foot{font-size:11px;letter-spacing:.04em;color:rgba(255, 255, 255, 0.78);animation:tear-foot-in .35s ease-out 1s both;}
 @keyframes ticket-top-tear{0%{transform:translate(0,0) rotate(0);opacity:1}55%{transform:translate(-8px,-20px) rotate(-4deg)}100%{transform:translate(-65px,-95px) rotate(-17deg);opacity:0}}
 @keyframes ticket-bottom-tear{0%{transform:translate(0,0) rotate(0);opacity:1}55%{transform:translate(8px,20px) rotate(4deg)}100%{transform:translate(65px,95px) rotate(17deg);opacity:0}}
@@ -357,7 +357,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 @keyframes tear-foot-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.ticket-tear-overlay,.tear-ticket-top,.tear-ticket-bottom,.ticket-tear-foot{animation-duration:.01ms!important;animation-delay:0ms!important}}
 
-/* 猷곕젢 �먰뙋 + 10珥� 寃곗젙 ���대㉧ */
+/* 룰렛 원판 + 10초 결정 타이머 */
 .roulette{width:min(100%,300px);aspect-ratio:1;display:block;transition:transform 3.2s cubic-bezier(.12,.7,.1,1);filter:drop-shadow(0 8px 18px rgba(0, 0, 0, 0.2));}
 .wheel-wrap .wheel-pointer{top:2px;}
 .decide-box{border:1.5px solid var(--line-strong);border-radius:10px;padding:12px 14px;margin:0 0 16px;background:var(--surface);}
@@ -373,7 +373,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .decide-box.urgent strong{color:#A879FF;}
 @keyframes decide-pulse{from{transform:scale(1)}to{transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.roulette{transition:none}.decide-box.urgent strong{animation:none}}
-/* �곹솕 寃��� + 由щ럭 �곌린 */
+/* 영화 검색 + 리뷰 쓰기 */
 .search-box{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line-strong);border-radius:12px;padding:0 6px 0 12px;background:var(--paper);margin-bottom:6px;}
 .search-box:focus-within{border-color:var(--ink);}
 .search-box span{color:var(--muted);font-size:17px;}
@@ -396,7 +396,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 #homeResults .search-hint{display:none;}
 #homeResults .tlist{margin-top:0;}
 
-/* ===== �꾩씠肄� 쨌 �ъ뒪�� 蹂닿컯 ===== */
+/* ===== 아이콘 · 포스터 보강 ===== */
 .ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
 .btn .ic{width:1.1em;height:1.1em;margin-right:6px}
 .app-tab .tab-icon{display:grid;place-items:center;height:24px;line-height:1}
@@ -663,7 +663,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 @media(max-width:360px){.browse-filters{grid-template-columns:1fr}}
 
 
-/* 由щ럭 移대뱶 �덉쓽 異쒖쿂 諛곗��� �쒕ぉ �놁뿉 怨좎젙 �쒖떆 */
+/* 리뷰 카드 안의 출처 배지는 제목 옆에 고정 표시 */
 .review-card h3{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .review-card h3 .source-flag{position:static;display:inline-flex;width:19px;height:19px;flex:0 0 19px;border-radius:5px;font-size:10px;box-shadow:none;vertical-align:middle}
 .review-detail-top h3 .source-flag{position:static;display:inline-flex;width:19px;height:19px;border-radius:5px;font-size:10px;box-shadow:none;vertical-align:middle;margin-left:5px}
@@ -1006,21 +1006,21 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .review-disclaimer { color:var(--muted);font-size:10px;margin-top:14px;line-height:1.5; }
 
 
-/* �쒕꽕�� �곗폆 李�린 �좊땲硫붿씠�� */
+/* 시네픽 티켓 찢기 애니메이션 */
 .ticket-tear-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:rgba(15, 15, 15, 0.78);backdrop-filter:blur(5px);animation:tear-fade-in .22s ease-out both;}
 .ticket-tear-stage{width:min(92vw,420px);text-align:center;color:#FFFFFF;}
 .ticket-tear-caption{font-size:11px;font-weight:900;letter-spacing:.2em;color:#E4E1EA;margin-bottom:16px;}
 .ticket-tear-title{font-size:clamp(22px,5vw,32px);font-weight:900;letter-spacing:-.06em;margin:0 0 7px;}
 .ticket-tear-subtitle{font-size:12px;color:rgba(255, 255, 255, 0.72);margin:0 0 28px;}
-.tear-ticket{position:relative;width:min(100%,340px);height:142px;margin:0 auto 24px;color:#F5F3F8;filter:drop-shadow(0 16px 24px rgba(0, 0, 0, 0.6));}
-.tear-ticket-half{position:absolute;left:0;width:100%;height:50%;display:flex;align-items:center;justify-content:center;gap:14px;background:#17171E;overflow:hidden;}
+.tear-ticket{position:relative;width:min(100%,340px);height:142px;margin:0 auto 24px;color:#2B2520;filter:drop-shadow(0 16px 24px rgba(0, 0, 0, 0.6));}
+.tear-ticket-half{position:absolute;left:0;width:100%;height:50%;display:flex;align-items:center;justify-content:center;gap:14px;background:#FFFFF0;overflow:hidden;}
 .tear-ticket-top{top:0;border-radius:12px 12px 0 0;clip-path:polygon(0 0,100% 0,100% 100%,95% 94%,90% 100%,85% 94%,80% 100%,75% 94%,70% 100%,65% 94%,60% 100%,55% 94%,50% 100%,45% 94%,40% 100%,35% 94%,30% 100%,25% 94%,20% 100%,15% 94%,10% 100%,5% 94%,0 100%);animation:ticket-top-tear .95s cubic-bezier(.2,.8,.2,1) .18s both;}
 .tear-ticket-bottom{bottom:0;border-radius:0 0 12px 12px;clip-path:polygon(0 0,5% 6%,10% 0,15% 6%,20% 0,25% 6%,30% 0,35% 6%,40% 0,45% 6%,50% 0,55% 6%,60% 0,65% 6%,70% 0,75% 6%,80% 0,85% 6%,90% 0,95% 6%,100% 0,100% 100%,0 100%);animation:ticket-bottom-tear .95s cubic-bezier(.2,.8,.2,1) .18s both;}
-.tear-ticket-top:before,.tear-ticket-bottom:before{content:"";position:absolute;left:22px;top:0;bottom:0;border-left:1px dashed #26252E;}
+.tear-ticket-top:before,.tear-ticket-bottom:before{content:"";position:absolute;left:22px;top:0;bottom:0;border-left:1px dashed #C9C0A6;}
 .tear-ticket-top .tear-mark{font-size:31px;}
 .tear-ticket-top .tear-movie{font-size:19px;font-weight:950;letter-spacing:-.05em;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.tear-ticket-bottom{font-size:10px;font-weight:900;letter-spacing:.18em;color:#F5F3F8;}
-.tear-ticket-bottom .tear-code{font-size:25px;letter-spacing:.08em;border:1px solid #26252E;padding:7px 12px;border-radius:5px;}
+.tear-ticket-bottom{font-size:10px;font-weight:900;letter-spacing:.18em;color:#2B2520;}
+.tear-ticket-bottom .tear-code{font-size:25px;letter-spacing:.08em;border:1px solid #8A8068;padding:7px 12px;border-radius:5px;}
 .ticket-tear-foot{font-size:11px;letter-spacing:.04em;color:rgba(255, 255, 255, 0.78);animation:tear-foot-in .35s ease-out 1s both;}
 @keyframes ticket-top-tear{0%{transform:translate(0,0) rotate(0);opacity:1}55%{transform:translate(-8px,-20px) rotate(-4deg)}100%{transform:translate(-65px,-95px) rotate(-17deg);opacity:0}}
 @keyframes ticket-bottom-tear{0%{transform:translate(0,0) rotate(0);opacity:1}55%{transform:translate(8px,20px) rotate(4deg)}100%{transform:translate(65px,95px) rotate(17deg);opacity:0}}
@@ -1028,7 +1028,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 @keyframes tear-foot-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.ticket-tear-overlay,.tear-ticket-top,.tear-ticket-bottom,.ticket-tear-foot{animation-duration:.01ms!important;animation-delay:0ms!important}}
 
-/* 猷곕젢 �먰뙋 + 10珥� 寃곗젙 ���대㉧ */
+/* 룰렛 원판 + 10초 결정 타이머 */
 .roulette{width:min(100%,300px);aspect-ratio:1;display:block;transition:transform 3.2s cubic-bezier(.12,.7,.1,1);filter:drop-shadow(0 8px 18px rgba(0, 0, 0, 0.2));}
 .wheel-wrap .wheel-pointer{top:2px;}
 .decide-box{border:1.5px solid var(--line-strong);border-radius:10px;padding:12px 14px;margin:0 0 16px;background:var(--surface);}
@@ -1044,7 +1044,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .decide-box.urgent strong{color:#A879FF;}
 @keyframes decide-pulse{from{transform:scale(1)}to{transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.roulette{transition:none}.decide-box.urgent strong{animation:none}}
-/* �곹솕 寃��� + 由щ럭 �곌린 */
+/* 영화 검색 + 리뷰 쓰기 */
 .search-box{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line-strong);border-radius:12px;padding:0 6px 0 12px;background:var(--paper);margin-bottom:6px;}
 .search-box:focus-within{border-color:var(--ink);}
 .search-box span{color:var(--muted);font-size:17px;}
@@ -1067,7 +1067,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 #homeResults .search-hint{display:none;}
 #homeResults .tlist{margin-top:0;}
 
-/* ===== �꾩씠肄� 쨌 �ъ뒪�� 蹂닿컯 ===== */
+/* ===== 아이콘 · 포스터 보강 ===== */
 .ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
 .btn .ic{width:1.1em;height:1.1em;margin-right:6px}
 .app-tab .tab-icon{display:grid;place-items:center;height:24px;line-height:1}
@@ -1348,7 +1348,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 @media(max-width:390px){.today-ticket-poster{height:165px}.today-ticket-main{grid-template-columns:minmax(0,1fr) 56px;gap:9px;padding:15px 13px}.today-ticket-info h3{font-size:20px}.ticket-barcode{width:50px;height:42px}.today-ticket-footer{padding:11px 12px}.today-ticket-footer>span{font-size:7px}.today-ticket-footer .btn{padding:8px 10px;font-size:10px}}
 
 
-/* ===== 異붿쿇 �곗폆 �ъ뒪�� �ш린: �곹솕 紐⑸줉 移대뱶 鍮꾩쑉濡� 議곗젙 ===== */
+/* ===== 추천 티켓 포스터 크기: 영화 목록 카드 비율로 조정 ===== */
 .today-ticket{
   display:grid;
   grid-template-columns:82px minmax(0,1fr);
@@ -1415,7 +1415,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 }
 
 
-/* ===== �� �붾㈃ �곹솕 而щ젆��: 媛�濡� �ㅼ��댄봽 + �쒖쐞 ===== */
+/* ===== 홈 화면 영화 컬렉션: 가로 스와이프 + 순위 ===== */
 .home-collection{margin-top:23px}
 .home-collection-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:10px}
 .home-collection-head .home-section-title{margin:0 0 3px}
@@ -1511,18 +1511,18 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .movie-detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .movie-detail-actions .btn{flex:1 1 125px;min-height:42px}
 
-/* �섎윭蹂닿린 寃��됱쨪: �낅젰李� + 寃��� 踰꾪듉�� �� 以꾩뿉 */
+/* 둘러보기 검색줄: 입력창 + 검색 버튼을 한 줄에 */
 .browse-search-row{display:flex;align-items:stretch;gap:8px;margin:0 0 8px}
 .browse-search-row .search-box{flex:1;min-width:0;margin:0!important}
 .browse-search-row .search-box>span{display:flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none}
 .browse-search-row .search-box>span .ic{width:18px;height:18px;margin:0;vertical-align:0}
 .browse-search-btn{flex:none;min-width:64px;padding:0 16px;border:0;border-radius:12px;background:var(--skin-accent);color:#FFFFFF;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .browse-search-btn:active{opacity:.85}
-/* 由щ럭 �� �쒕∼�ㅼ슫 �붿궡��: 湲���(��) ���� SVG濡� �뺤쨷�� 諛곗튂 */
+/* 리뷰 탭 드롭다운 화살표: 글자(⌄) 대신 SVG로 정중앙 배치 */
 .review-filter-wrap select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 14px center;background-size:14px 14px;padding-right:38px!important}
 .review-filter-arrow{display:none!important}
 
-/* �곹솕蹂� 由щ럭: 寃��됱갹怨� �곹솕 紐⑸줉�� ��룹젙�� �듭씪 */
+/* 영화별 리뷰: 검색창과 영화 목록의 폭·정렬 통일 */
 #reviewMovieSearchWrap:not([hidden]){display:block;width:100%;max-width:none;box-sizing:border-box;margin:0 0 10px;padding:0}
 #reviewMovieSearchWrap input{display:block;width:100%;max-width:none;height:48px;box-sizing:border-box;margin:0;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px}
 #reviewTabList{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;box-sizing:border-box}
@@ -1607,7 +1607,7 @@ body{background:radial-gradient(ellipse at 50% -20%,#20313B 0%,#0A1118 48%,#8B5C
 .cine-release-track .home-release-title{font-size:11px;font-weight:800;margin:7px 2px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cine-release-track .home-release-meta{font-size:9px;color:#9BA8B3;margin:0 2px}
 .cine-feature-strip{margin:4px 0 8px;padding:21px;border:1px solid #31414C;border-radius:17px;background:linear-gradient(125deg,#182A35,#111A23 70%);position:relative;overflow:hidden}
-.cine-feature-strip:after{content:"��";position:absolute;right:16px;top:2px;font-size:100px;color:rgba(255, 255, 255, 0.031);transform:rotate(15deg)}
+.cine-feature-strip:after{content:"✦";position:absolute;right:16px;top:2px;font-size:100px;color:rgba(255, 255, 255, 0.031);transform:rotate(15deg)}
 .cine-feature-strip h3{font-size:21px;line-height:1.25;letter-spacing:-.05em;margin:8px 0}
 .cine-feature-strip p{font-size:10px;color:#92909B;margin:0 0 14px}
 .cine-feature-strip button{border:0;border-radius:20px;background:#263844;color:#FFFFFF;padding:10px 14px;font-size:10px;font-weight:800}
@@ -1913,12 +1913,29 @@ body{background:linear-gradient(135deg,#1C1628 0%,#1C1628 48%,#1C1628 100%)!impo
  .browse-movie-content{padding-right:24px;padding-bottom:35px}
  .browse-bookmark{right:8px;top:8px}
 }
-
-/* ===== <style id="cinepick-premium-app-visual-refresh"> ===== */
-/* 李멸퀬: �먮낯 �� 釉붾줉 �앸�遺�(���됲듃 �붿궡�� background-image 以꾨��� 釉붾줉 �앷퉴吏�)�� url("�� �곗샂�쒓� �ロ엳吏� �딆븘
-   釉뚮씪�곗�媛� �먮옒遺��� �곸슜�섏� �딅뜕 遺�遺꾩엯�덈떎. �� �뚯씪濡� �⑹튂硫� �ㅼそ �ㅽ��쇨퉴吏� �④퍡 臾댁떆�섍린 �뚮Ц�� 洹� 遺�遺꾨쭔 類먯뒿�덈떎.
-   (鍮쇨린 �꾪썑濡� 釉뚮씪�곗�媛� �쎈뒗 洹쒖튃 1,618媛쒓� �꾩쟾�� 媛숈쓬�� �뺤씤) */
-/* CINEPICK �� premium cinematic app visual system */
+.api-zone-mark{display:grid;place-items:center;min-height:96px;margin:12px 0 0;padding:16px;border:1.5px dashed currentColor;border-radius:14px;text-align:center;font-size:20px;font-weight:800;letter-spacing:-.04em;opacity:.28;pointer-events:none;user-select:none}
+.api-zone-small{display:inline-block;margin-top:5px;font-size:10px;opacity:.5}
+/* 팝업 스크롤바 숨김 (스크롤은 그대로 동작) */
+.movie-detail-modal,.related-movies-modal,.cine-detail-modal,.cine-detail-backdrop,.modal-backdrop,.recent-movies-modal,.recent-movies-modal-backdrop{scrollbar-width:none!important;-ms-overflow-style:none!important}
+.movie-detail-modal::-webkit-scrollbar,.related-movies-modal::-webkit-scrollbar,.cine-detail-modal::-webkit-scrollbar,.cine-detail-backdrop::-webkit-scrollbar,.modal-backdrop::-webkit-scrollbar,.recent-movies-modal::-webkit-scrollbar,.recent-movies-modal-backdrop::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+/* 화면 크기 통일: 아이폰 16 프로(402×874)를 기준 프레임으로 고정. 어떤 화면 너비에서도 같은 크기로 보이게 함 */
+.modal-backdrop,.cine-detail-backdrop,.recent-movies-modal-backdrop,.ticket-tear-overlay{
+  top:0!important;bottom:0!important;right:auto!important;
+  left:max(0px,calc(50% - 201px))!important;
+  width:min(100%,402px)!important;max-width:402px!important;box-sizing:border-box!important;
+}
+.toast{max-width:calc(min(100vw,402px) - 32px)}
+@media(min-width:403px){
+  .home-screen.upcoming-screen{max-width:none!important;margin:0!important}
+  .upcoming-deck{height:276px!important}
+  .upcoming-poster-card{width:150px!important;height:225px!important}
+  .upcoming-poster-card.is-current{width:160px!important;height:240px!important}
+  .cine-detail-modal{width:min(390px,calc(100% - 28px))!important}
+  .cine-detail-backdrop{align-items:flex-start!important;padding:12px 0!important}
+  .cine-detail-modal{border-radius:20px!important}
+  .recent-poster-item{flex-basis:82px!important;width:82px!important}
+}
+/* CINEPICK — premium cinematic app visual system */
 :root{
   --cine-bg:#08080B;
   --cine-paper:#121218;
@@ -2064,9 +2081,7 @@ body{min-height:100dvh}
   background-color:#17171E!important;border:1px solid #3B2F57!important;
   border-radius:12px!important;color:var(--cine-ink)!important;
 }
-
-/* ===== <style id="cinepick-premium-autoplay-blur"> ===== */
-/* �먮룞 �꾪솚留덈떎 �ъ뒪�곌� �놁쑝濡� 誘몃걚�ъ�硫� �ㅻ옒�꾨줉 遺��쒕읇寃� 釉붾윭 �댁젣 */
+/* 자동 전환마다 포스터가 옆으로 미끄러지며 오래도록 부드럽게 블러 해제 */
 .upcoming-poster-card{
   transition:transform .82s cubic-bezier(.22,.72,.22,1),
              opacity .82s ease,
@@ -2104,8 +2119,6 @@ body{min-height:100dvh}
  .upcoming-poster-card.is-current,#upcomingSelected{animation:none!important}
  .upcoming-poster-card{transition:none!important}
 }
-
-/* ===== <style id="cinepick-final-polish"> ===== */
 /* Today's recommendation posters: consistent portrait movie-poster proportions */
 .upcoming-poster-card{width:150px;height:225px;aspect-ratio:2/3}
 .upcoming-poster-card.is-current{width:160px;height:240px}
@@ -2115,9 +2128,7 @@ body{min-height:100dvh}
 @media(max-width:360px){.upcoming-poster-card{width:136px;height:204px}.upcoming-poster-card.is-current{width:144px;height:216px}}
 .upcoming-detail-close{display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;top:14px!important;right:14px!important;left:auto!important;transform:none!important;padding:0!important;width:32px!important;height:32px!important;font-size:22px!important;line-height:1!important}
 .browse-reset-icon{width:32px;height:32px}
-
-/* ===== <style id="cinepick-iphone16pro-white"> ===== */
-/* iPhone 16 Pro target: 402 횞 874 CSS px; fluid below/above target */
+/* iPhone 16 Pro target: 402 × 874 CSS px; fluid below/above target */
 :root { color-scheme: light; }
 html, body {
   width:100%; min-height:100%;
@@ -2205,13 +2216,11 @@ body { background:#121218!important; }
   body { background:#121218!important; }
   #app { border-left:1px solid #26252E; border-right:1px solid #26252E; }
 }
-
-/* ===== <style id="cinepick-poster-fix"> ===== */
-/* ===== �ъ뒪�� 鍮꾩쑉 �듭씪: 紐⑤뱺 �ъ뒪�� 2:3 ===== */
-/* �ㅻ뒛�� 異붿쿇: 移대뱶媛� position:relative 濡� ��뼱�⑥졇 寃뱀퀜 �볦씠吏� �딅뜕 臾몄젣 */
+/* ===== 포스터 비율 통일: 모든 포스터 2:3 ===== */
+/* 오늘의 추천: 카드가 position:relative 로 덮어써져 겹쳐 쌓이지 않던 문제 */
 .upcoming-poster-card{position:absolute!important;aspect-ratio:2/3}
 .upcoming-poster-card .pw,.upcoming-poster-card .pimg,.upcoming-poster-card .ph{position:absolute;inset:0;width:100%!important;height:100%!important}
-/* �ㅻ뒛 留롮씠 蹂� �곹솕 / 理쒓렐 媛쒕큺��: 移대뱶 ��낵 �ъ뒪�� ��쓣 留욎텛怨� 2:3 怨좎젙 */
+/* 오늘 많이 본 영화 / 최근 개봉작: 카드 폭과 포스터 폭을 맞추고 2:3 고정 */
 .cine-trending-track{gap:16px!important}
 .cine-trending-track .home-rank-card{flex:0 0 118px!important;width:118px!important}
 .cine-release-track{gap:14px!important}
@@ -2219,25 +2228,21 @@ body { background:#121218!important; }
 .cine-trending-track .home-rank-poster,.cine-release-track .home-release-poster{width:100%!important;height:auto!important;aspect-ratio:2/3;position:relative}
 .cine-trending-track .home-rank-poster .pw,.cine-trending-track .home-rank-poster .pimg,.cine-trending-track .home-rank-poster .ph,
 .cine-release-track .home-release-poster .pw,.cine-release-track .home-release-poster .pimg,.cine-release-track .home-release-poster .ph{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover}
-/* �곹솕 �곸꽭: �몃줈 �ъ뒪�곕� 媛�濡쒕줈 �섎젮 �먮Ⅴ吏� �딄퀬, �먮┛ 諛곌꼍 �꾩뿉 2:3 �ъ뒪�곕� 媛��대뜲 */
+/* 영화 상세: 세로 포스터를 가로로 늘려 자르지 않고, 흐린 배경 위에 2:3 포스터를 가운데 */
 .upcoming-detail-poster-wrap{height:318px!important;background:#8B5CF6!important}
 .upcoming-detail-poster-bg{position:absolute;inset:-28px;filter:blur(26px) brightness(.78) saturate(1.15);transform:scale(1.1)}
 .upcoming-detail-poster-bg .pw,.upcoming-detail-poster-bg .pimg,.upcoming-detail-poster-bg .ph{display:block;width:100%;height:100%;object-fit:cover}
 .upcoming-detail-poster{position:absolute!important;left:50%!important;top:48px!important;right:auto!important;width:172px!important;height:258px!important;transform:translateX(-50%)!important;aspect-ratio:2/3;border-radius:12px!important;overflow:hidden;z-index:2;box-shadow:0 16px 36px rgba(0, 0, 0, 0.6)}
 .upcoming-detail-poster .pw,.upcoming-detail-poster .pimg,.upcoming-detail-poster .ph{display:block;width:100%!important;height:100%!important;object-fit:cover}
-/* �먯깋 �섍��됤�� 踰꾪듉�� �낅젰李쎈낫�� �⑹옉�섍쾶 以꾩뼱�쒕뒗 臾몄젣 */
+/* 탐색 ‘검색’ 버튼이 입력창보다 납작하게 줄어드는 문제 */
 .browse-search-row{align-items:stretch!important}
 .browse-search-row .browse-search-btn{align-self:stretch!important;height:auto!important;min-height:46px!important;min-width:64px;padding:0 18px!important;border-radius:12px!important;display:grid;place-items:center;line-height:1!important}
-
-/* ===== <style id="cineDeckFastBlurOverride"> ===== */
 .upcoming-poster-card.is-current{
   animation:cineDeckBlurIn .62s cubic-bezier(.22,.75,.25,1) both !important;
 }
 #upcomingSelected{
   animation:cineDeckInfoBlurIn .58s cubic-bezier(.22,.75,.25,1) both !important;
 }
-
-/* ===== <style id="cinepick-auth-ui"> ===== */
 .cine-auth-page{max-width:560px;margin:0 auto;padding-top:22px!important}
 .cine-auth-brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:900;letter-spacing:.18em;color:#C4AEF5;margin:4px 0 38px}
 .cine-auth-mark{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;color:#FFFFFF;font-family:Georgia,serif;font-size:22px;background:linear-gradient(145deg,#2A2140,#8B5CF6);box-shadow:0 7px 18px rgba(0, 0, 0, 0.6)}
@@ -2263,9 +2268,7 @@ body { background:#121218!important; }
 .cine-auth-footnote{text-align:center;font-size:11px;color:#92909B;margin:18px 0 0}
 .cine-logout-btn{width:100%;height:44px;margin-top:22px;border:1px solid #3B2F57;border-radius:13px;background:#121218;color:#C4AEF5;font-weight:800;cursor:pointer}
 @media(max-width:480px){.cine-auth-card{padding:18px;border-radius:20px}.cine-auth-hero h3{font-size:27px}}
-
-/* ===== <style id="cine-review-v2"> ===== */
-/* ===== 由щ럭 v2 ===== */
+/* ===== 리뷰 v2 ===== */
 .rv-list{display:flex;flex-direction:column;gap:12px;width:100%}
 .rv-card{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:12px;border:1px solid #3B2F57;border-radius:16px;background:#121218;box-shadow:0 5px 16px rgba(0, 0, 0, 0.15);position:relative;content-visibility:auto;contain-intrinsic-size:auto 160px;min-width:0}
 .rv-card.mine{border-color:#3B2F57;background:#121218}
@@ -2352,8 +2355,6 @@ body { background:#121218!important; }
 .rv-food small{display:block;font-size:10px;color:#B08178;font-weight:700}
 .rv-food b{display:block;font-size:13px;color:#B69F9B;font-weight:850;margin-top:1px}
 @media(max-width:360px){.rv-card{grid-template-columns:68px minmax(0,1fr);gap:10px}.rv-poster{width:68px;height:102px}.rv-grid{gap:14px 8px}}
-
-/* ===== <style id="cinepick-merge-detail-sheet"> ===== */
 /* Detail sheet scroll and cast rail */
 .cine-detail-backdrop{overflow-y:auto!important;overscroll-behavior:contain!important;align-items:flex-start!important;padding:12px 0!important}
 .cine-detail-modal{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;flex:none!important;margin:auto!important}
@@ -2368,8 +2369,6 @@ body { background:#121218!important; }
 .upcoming-food-section h3{margin:0 0 3px;font-size:12px;color:#F5F3F8}
 .upcoming-food-section p{margin:0;font-size:11px;line-height:1.5;color:#CFCBD8}
 @media(max-width:420px){.cine-detail-backdrop{padding:8px 0!important}.cine-detail-modal{max-height:calc(100dvh - 16px)!important}.upcoming-cast-person{flex-basis:72px!important;min-width:72px!important}}
-
-/* ===== <style id="recent-poster-rail-style"> ===== */
 .recent-poster-rail{display:flex;gap:11px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;cursor:grab}
 .recent-poster-rail:active{cursor:grabbing}
 .recent-poster-item{flex:0 0 82px;width:82px;aspect-ratio:2/3;padding:0;border:0;border-radius:9px;overflow:hidden;background:var(--surface-2,#17171E);scroll-snap-align:start;box-shadow:0 2px 8px rgba(0, 0, 0, 0.25);cursor:pointer}
@@ -2392,12 +2391,8 @@ body { background:#121218!important; }
 .recent-movies-modal-poster .pw,.recent-movies-modal-poster .pimg,.recent-movies-modal-poster .ph{display:block;width:100%;height:100%;object-fit:cover}
 .recent-movies-modal-poster .ph{display:flex;align-items:center;justify-content:center}
 @media(max-width:360px){.recent-movies-modal-grid{gap:8px}.recent-movies-modal{padding:14px}}
-
-/* ===== <style id="cinepick-merge-mypage"> ===== */
-/* 留덉씠�섏씠吏� �뺣━ */
+/* 마이페이지 정리 */
 .mypage-heading{font-size:25px;letter-spacing:-.05em;margin:5px 0 18px}.mypage-level-section{margin-top:20px}.mypage-reviews-section{margin-top:22px}.mypage-review-list{display:grid;gap:11px}.mypage-review-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--paper);min-width:0}.mypage-review-poster{width:76px;height:114px;overflow:hidden;border-radius:8px;background:var(--surface)}.mypage-review-poster .pw,.mypage-review-poster .pimg,.mypage-review-poster .ph{display:block;width:100%;height:100%;object-fit:cover}.mypage-review-copy{min-width:0}.mypage-review-copy h4{font-size:14px;margin:0 0 5px}.mypage-review-copy .review-stars{font-size:11px;margin-bottom:7px}.mypage-review-copy .review-stars .ic{width:12px;height:12px}.mypage-review-title{display:block;font-size:12px;margin:3px 0}.mypage-review-copy p{font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 9px;color:var(--muted)}.mypage-review-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.mypage-review-actions span{font-size:10px;color:var(--muted);margin-right:auto}.mypage-review-actions .btn{min-height:29px;padding:5px 9px;font-size:10px}.cine-mypage .cine-logout-btn{margin-top:28px;opacity:.65;font-size:11px;height:38px;border-color:var(--line);color:var(--muted)}
-
-/* ===== <style> ===== */
 .cine-mypage .mypage-record-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;margin:0 0 20px;background:var(--paper)}
 .cine-mypage .mypage-record-tabs button{border:0;border-right:1px solid var(--line-strong);background:transparent;color:var(--ink);padding:12px 5px;font-size:12px;font-weight:800;white-space:nowrap}
 .cine-mypage .mypage-record-tabs button:last-child{border-right:0}
@@ -2435,8 +2430,6 @@ body { background:#121218!important; }
 .related-poster img{width:100%;height:100%;object-fit:cover}
 .related-name{display:block;font-size:10px;font-weight:800;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .related-movie-card small{display:block;font-size:8px;color:#92909B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* ===== <style id="cinepick-merge-record-polish"> ===== */
 .cine-mypage .mypage-record-tabs,.cine-record-page .mypage-record-tabs{margin-bottom:20px!important}
 .cine-record-page .lvbox{margin:0 0 22px}
 .cine-record-page .stamp-grid{margin-bottom:24px}
@@ -2449,30 +2442,102 @@ body { background:#121218!important; }
 .upcoming-review-item strong{display:block;font-size:14px!important;line-height:1.5!important;margin:7px 0!important}
 .upcoming-review-item p{font-size:14px!important;line-height:1.75!important;color:#CFCBD8!important;margin:8px 0 0!important;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .upcoming-review-more{width:100%;min-height:44px;margin-top:8px;border:1px solid #3B2F57;border-radius:12px;background:#17171E;color:#C4AEF5;font-weight:800;font-size:13px;cursor:pointer}
-
-/* ===== <style id="cinepick-fix-auth-stamp"> ===== */
-/* 濡쒓렇�� �붾㈃: �됰꽕�꾩� �뚯썝媛��낆뿉�쒕쭔 �쒖떆 */
+/* 로그인 화면: 닉네임은 회원가입에서만 표시 */
 #cineNicknameField[hidden]{display:none!important}
 .cine-auth-page{padding-top:48px}
-/* �꾩옣��: 移� �ш린쨌�숆렇�쇰� �꾩튂 �듭씪, 湲� �쒕ぉ�� �� 以� 留먯쨪�� */
+/* 도장판: 칸 크기·동그라미 위치 통일, 긴 제목은 한 줄 말줄임 */
 .stamp-grid{align-items:stretch}
 .stamp{min-height:0!important;height:auto;aspect-ratio:1/1.3;min-width:0;overflow:hidden;justify-content:flex-start!important;padding:12px 4px 6px!important}
 .stamp-mark{flex:none;width:30px!important;height:30px!important;margin:0 0 6px!important}
 .stamp strong{display:block;width:100%;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;line-height:1.3;overflow-wrap:normal!important}
 .stamp small{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:8px;margin-top:2px}
 @media(max-width:420px){.stamp{padding:9px 3px 5px!important}.stamp-mark{width:26px!important;height:26px!important}.stamp strong{font-size:9px}}
-
-/* ===== <style id="cinepick-purple-skin"> ===== */
-/* �쒕꽕�� �ㅽ겕쨌蹂대씪 �ㅽ궓: �됱긽怨� 濡쒓퀬留�. �ш린쨌�꾩튂쨌�덉씠�꾩썐�� 嫄대뱶由ъ� �딆쓬 */
+/* 시네픽 다크·보라 스킨: 색상과 로고만. 크기·위치·레이아웃은 건드리지 않음 */
 html,body{background:#08080B!important;color:#F5F3F8}
 :root{--skin-accent:#8B5CF6}
-/* 濡쒓퀬: 'C' 紐⑥뼇 留� + �ъ깮 �쇨컖�� (�곹솕愿� �ㅽ겕由� �먮굦�� 李⑤텇�� 蹂대씪 留덊겕) */
+/* 로고: 'C' 모양 링 + 재생 삼각형 (영화관 스크린 느낌의 차분한 보라 마크) */
 .brand-mark,.upcoming-brand-mark{background:#121218!important;color:#A879FF!important;box-shadow:inset 0 0 0 1px rgba(168,121,255,.42),0 6px 18px rgba(139,92,246,.22)!important}
 .brand-mark svg{width:62%;height:62%;display:block}
 .brand h1,.brand h1 span,.upcoming-brand{color:#F5F3F8!important;font-weight:800}
 .brand small{color:#92909B!important}
-/* 蹂대씪 踰꾪듉 �덉쓽 �붿궡�쒕뒗 �곗깋 怨꾩뿴濡� (�쏀엳�꾨줉) */
+/* 보라 버튼 안의 화살표는 흰색 계열로 (읽히도록) */
 .upcoming-detail-btn span,.upcoming-watch-btn span,.home-mood-banner button span{color:rgba(255,255,255,.82)!important}
 .lvbadge{color:#FFFFFF!important}
-/* �섎떒 ��: �쒖꽦 ��쭔 蹂대씪�� */
+/* 하단 탭: 활성 탭만 보라색 */
 .app-tab.active{color:#A879FF!important}
+/* 아이콘 정렬 */
+.rv-icon-btn .ic,.upcoming-round-btn .ic,.browse-bookmark .ic{margin:0!important}
+.btn:has(>svg.ic){display:inline-flex;align-items:center;justify-content:center}
+.btn .ic.trail{margin:0 0 0 6px}
+.deck-arrow{display:grid;place-items:center;padding:0;font-size:0;line-height:0}
+.deck-arrow .ic{width:16px;height:16px;margin:0;stroke-width:2.2}
+.rv-movie-arrow{display:inline-flex;align-items:center;justify-content:center;font-size:0;line-height:0}
+.rv-movie-arrow .ic{width:17px;height:17px;margin:0;stroke-width:2.2}
+.rv-chip{display:inline-flex;align-items:center;justify-content:center;gap:2px}
+.rv-chip .ic{width:14px;height:14px;margin:0}
+.movie-review-title-btn .mv-more{display:inline-flex;align-items:center;gap:2px;flex:none}
+.movie-review-title-btn .mv-more .ic{width:14px;height:14px;margin:0}
+.review-like{display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1}
+.review-like .ic{width:14px;height:14px;margin:0}
+.home-mood-banner button,.upcoming-watch-btn,.upcoming-detail-btn{display:inline-flex;align-items:center;justify-content:center}
+.home-mood-banner button span,.upcoming-watch-btn span,.upcoming-detail-btn span{display:inline-flex;align-items:center}
+.home-mood-banner button .ic,.upcoming-watch-btn .ic,.upcoming-detail-btn .ic{width:13px;height:13px;margin:0}
+.ott-back{display:inline-flex;align-items:center;gap:6px}
+.ott-back .ic{width:15px;height:15px;margin:0}
+.ott-provider .ic{width:13px;height:13px;margin:0 0 0 4px;flex:none}
+.detail-x{display:grid!important;place-items:center;width:36px;height:36px;padding:0!important;font-size:0;line-height:0}
+.detail-x .ic{width:20px;height:20px;margin:0}
+.recent-movies-modal-close{display:grid;place-items:center;padding:0;font-size:0;line-height:0}
+.recent-movies-modal-close .ic{width:18px;height:18px;margin:0}
+/* 추천 결과 버튼: 4개가 한 줄이면 글자가 줄바꿈되어 아이콘이 첫 줄에 매달림 → 2x2 */
+.result-info .actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.result-info .actions .btn{white-space:nowrap;padding-left:10px;padding-right:10px}
+/* 리뷰 작성 창: 초기화 아이콘 (오른쪽 상단) */
+.modal{position:relative}
+.review-reset-icon{position:absolute;top:14px;right:14px;z-index:2;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);padding:0}
+.review-reset-icon .ic{width:14px;height:14px;margin:0}
+.review-reset-icon:hover{background:var(--line)}
+.review-reset-icon + .review-detail-top{padding-right:40px}
+/* 상단 CinePick 로고 글씨: 두께·자간 완화 */
+.brand h1,.brand h1 span,.upcoming-brand{font-weight:600!important;letter-spacing:-.02em!important}
+.cine-reset-all-btn{width:100%;height:40px;margin-top:22px;font-size:12px;border:1px solid #602E33;border-radius:13px;background:#121218;color:#F08A92;font-weight:800;cursor:pointer}
+.cine-reset-all-btn:active{background:#17171E}
+.cine-reset-all-btn + .cine-logout-btn{margin-top:10px}
+/* Mood selection: cinematic, calm purple cards */
+.mood-content{padding-top:20px!important}
+.mood-intro{position:relative;overflow:hidden;margin:0 0 23px;padding:24px 21px;border:1px solid rgba(168,121,255,.25);border-radius:18px;background:linear-gradient(125deg,#171122 0%,#241638 52%,#111019 100%);color:#F5F3F8;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.mood-intro-kicker{position:relative;z-index:1;font-size:9px;letter-spacing:.22em;font-weight:900;color:#B993FF}
+.mood-intro h3{position:relative;z-index:1;margin:10px 0 9px;font-size:22px;line-height:1.32;letter-spacing:-.055em;font-weight:850}
+.mood-intro p{position:relative;z-index:1;margin:0;font-size:11px;line-height:1.7;color:#C5BAD9}
+.mood-intro-orb{position:absolute;width:175px;height:175px;right:-42px;top:-53px;border-radius:50%;background:radial-gradient(circle,rgba(167,119,255,.32) 0%,rgba(116,69,179,.12) 42%,transparent 72%);pointer-events:none}
+.mood-grid .mood-card{min-height:120px;border-radius:15px;background:linear-gradient(145deg,#15131C,#191522);border-color:#30283D;box-shadow:0 5px 15px rgba(0,0,0,.14);padding:14px 13px}
+.mood-grid .mood-card:hover{border-color:#7553A9;box-shadow:0 8px 18px rgba(88,48,145,.18)}
+.mood-grid .mood-card .mood-icon{width:39px;height:39px;border-radius:12px;background:#211833;border-color:#392A50;color:#C5A3FF;margin-bottom:11px}
+.mood-grid .mood-card strong{font-size:13px;color:#F5F3F8}
+.mood-grid .mood-card small{font-size:10px;line-height:1.45;color:#9B95A8;margin-top:4px}
+.mood-grid .mood-card.selected{background:linear-gradient(145deg,#24183A,#21172E);border-color:#A879FF;box-shadow:0 0 0 1px rgba(168,121,255,.26),0 8px 20px rgba(108,65,181,.22)}
+.mood-grid .mood-card.selected .mood-icon{background:#35214E;border-color:#7852A8;color:#E2CCFF}
+.mood-grid .mood-card .checkmark{background:#A879FF;color:#160D23;top:10px;right:10px}
+.mood-content .selection-summary{padding-top:14px}
+.mood-content .actions{margin-top:22px}
+.mood-content .btn.primary{border-radius:12px;background:linear-gradient(100deg,#6D42B5,#8B5CF6);border-color:#8B5CF6;box-shadow:0 6px 16px rgba(107,64,177,.2)}
+.mood-button-arrow{margin-left:7px;font-size:15px}
+/* Roulette: neon-purple cinematic accent */
+.wheel-wrap{padding:18px!important;border-radius:22px;background:radial-gradient(circle at 50% 48%,rgba(139,92,246,.17),rgba(24,17,37,.0) 66%)}
+.roulette{filter:drop-shadow(0 0 9px rgba(139,92,246,.35)) drop-shadow(0 12px 20px rgba(0,0,0,.35))!important}
+.wheel-wrap .wheel-pointer{border-top-color:#C5A3FF!important;filter:drop-shadow(0 2px 7px rgba(168,121,255,.45))}
+.wheel-panel{border-color:#382950!important;background:linear-gradient(145deg,#17121F,#211832)!important;border-radius:17px!important;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.wheel-panel h4{color:#F5F3F8!important;font-size:17px!important;letter-spacing:-.04em}
+.wheel-panel p{color:#AAA1B8!important;line-height:1.6}
+.wheel-panel .condition-line{border-color:rgba(168,121,255,.14)!important}
+.wheel-panel .condition-line strong{color:#D7C2FF!important}
+#spinButton{background:linear-gradient(100deg,#6D42B5,#8B5CF6)!important;border-color:#8B5CF6!important;border-radius:12px!important;box-shadow:0 7px 18px rgba(107,64,177,.22)}
+#backCandidates,#editConditions{border-radius:11px!important;border-color:#443454!important;color:#D8C8F0!important}
+@media(max-width:600px){.mood-intro{padding:21px 17px;border-radius:16px}.mood-intro h3{font-size:20px}.mood-grid .mood-card{min-height:112px;padding:12px}.wheel-wrap{padding:10px!important}}
+@media(prefers-reduced-motion:reduce){.mood-grid .mood-card,.mood-grid .mood-card:hover{transition:none;transform:none}}
+/* PRD 0.9.1: 마이페이지 환영 헤더 */
+.cine-mypage-welcome{margin:0 0 22px;padding:23px 20px;border:1px solid rgba(155,116,255,.12);border-radius:18px;background:linear-gradient(135deg,rgba(111,76,183,.12),rgba(28,24,37,.22));box-shadow:0 8px 24px rgba(0,0,0,.08);position:relative;overflow:hidden}
+.cine-mypage-welcome:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-55px;top:-65px;background:radial-gradient(circle,rgba(160,125,255,.09),transparent 70%);pointer-events:none}
+.cine-mypage-welcome h2{margin:0;font-size:clamp(19px,5vw,24px);letter-spacing:-.045em;line-height:1.35;color:var(--ink);font-weight:750;position:relative;z-index:1}
+.cine-mypage-welcome h2 span{font-size:18px;opacity:.85}
+.cine-mypage-welcome p{display:none!important}
