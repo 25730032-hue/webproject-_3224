@@ -254,9 +254,8 @@ API 연동 시 영화 ID를 기준으로 로컬 데이터와 외부 데이터를
 | 구분 | 도구 | 활용 내용 |
 |---|---|---|
 | 기획 및 문서화 | ChatGPT | PRD 구성, 기능 우선순위 정리, README 작성 |
-| 개발 보조 | ChatGPT | HTML, CSS, JavaScript 코드 작성 및 수정 지원 |
-| 오류 검토 | ChatGPT | 코드 구조 검토 및 JavaScript 문법 점검 |
-| 디자인 및 시각 자료 | 사용한 도구 별도 기재 | 화면 시안 및 이미지 제작에 사용한 도구 기록 |
+| 개발 보조 | ChatGPT, Claude | HTML, CSS, JavaScript 코드 작성 및 수정 지원 |
+| 오류 검토 | ChatGPT, Claude | 코드 구조 검토 및 JavaScript 문법 점검 |
 
 생성형 도구는 개발과 문서화의 보조 수단으로 활용하며, 최종 코드와 기능 동작은 실제 프로젝트에서 확인합니다.
 
